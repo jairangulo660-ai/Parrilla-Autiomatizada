@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parrilla Automatizada</title>
+  <style>
+    @keyframes fondo {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(270deg, #ff5722, #ff9800, #ffc107, #ff4081, #f44336, #03a9f4);
+      background-size: 1200% 1200%;
+      animation: fondo 20s ease infinite;
+      color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .logo {
+      width: 120px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+      animation: flame 2s infinite alternate;
+    }
+
+    @keyframes flame {
+      from { transform: scale(1); }
+      to { transform: scale(1.07) rotate(2deg); }
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+      color: white;
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .panel {
+      background: rgba(20, 20, 20, 0.8);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+      width: 320px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .temp-display {
+      font-size: 2.5em;
+      margin: 20px 0;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+
+    .slider {
+      width: 100%;
+      margin: 15px 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: #777;
+      outline: none;
+      transition: background 0.3s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff9800, #ff5722);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #333;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(45deg, #ff9800, #ff5722);
+      transform: scale(1.05);
+    }
+
+    .status {
+      margin-top: 15px;
+      font-size: 1em;
+      color: #ccc;
+    }
+
+    .cool { color: #00e5ff; text-shadow: 0 0 10px #00e5ff; }
+    .heat { color: #ff7043; text-shadow: 0 0 10px #ff7043; }
+    .off { color: #bdbdbd; text-shadow: 0 0 5px #757575; }
+  </style>
+</head>
+<body>
+  <!-- LOGO -->
+  <img class="logo" src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Logo Parrilla">
+
+  <h1>🔥 Parrilla Automatizada 🔥</h1>
+
+  <div class="panel">
+    <div class="temp-display" id="tempValue">25°C</div>
+
+    <div class="slider">
+      <input type="range" id="tempSlider" min="0" max="100" value="25">
+    </div>
+
+    <div class="buttons">
+      <button id="coolBtn">❄️ Enfriar</button>
+      <button id="heatBtn">🔥 Calentar</button>
+      <button id="offBtn">⛔ Apagar</button>
+    </div>
+
+    <div class="status" id="statusText">Estado: <span class="off">Apagado</span></div>
+  </div>
+
+  <script>
+    const slider = document.getElementById('tempSlider');
+    const tempValue = document.getElementById('tempValue');
+    const coolBtn = document.getElementById('coolBtn');
+    const heatBtn = document.getElementById('heatBtn');
+    const offBtn = document.getElementById('offBtn');
+    const statusText = document.getElementById('statusText');
+
+    slider.addEventListener('input', () => {
+      tempValue.textContent = slider.value + "°C";
+    });
+
+    coolBtn.addEventListener('click', () => {
+      statusText.innerHTML = 'Estado: <span class="cool">Enfriando...</span>';
+    });
+
+    heatBtn.addEventListener('click', () => {
+      statusText.innerHTML = 'Estado: <span class="heat">Calentando...</span>';
+    });
+
+    offBtn.addEventListener('click', () => {
+      statusText.innerHTML = 'Estado: <span class="off">Apagado</span>';
+    });
+  </script>
+</body>
+</html>
